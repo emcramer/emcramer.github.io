@@ -111,6 +111,27 @@
         .nav-links a:hover { color: var(--primary); }
         .nav-links a:hover::after { width: 100%; }
 
+        /* Personal Projects menu */
+        .has-menu { position: relative; }
+        .menu {
+            display: none;
+            position: absolute;
+            top: 100%; left: -1rem;
+            padding: 0.8rem 0 0;
+            list-style: none;
+            white-space: nowrap;
+        }
+        .has-menu:hover .menu, .has-menu:focus-within .menu { display: block; }
+        .menu a {
+            display: block;
+            padding: 0.6rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+        .menu li + li a { border-top: 0; }
+        .menu a::after { display: none; }
+        .menu a:hover { color: var(--accent); }
+
         .hero {
             padding: var(--section-padding);
             max-width: var(--container-max);
@@ -371,6 +392,39 @@
 
         .pub-more a:hover { color: var(--accent); }
 
+        /* Honors & Awards */
+        .awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; align-items: start; }
+        .awards > div { background: var(--surface); padding: 2rem; border: 1px solid var(--border); }
+        .awards h3 { font-family: var(--font-heading); font-size: 1.3rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .awards ul + h3 { margin-top: 2rem; }
+        .awards ul { list-style: none; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; }
+        .awards li { display: grid; grid-template-columns: 6.3rem minmax(0, 1fr); padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+        .awards li:last-child { border-bottom: 0; }
+        .awards strong { color: var(--text-primary); font-weight: 500; }
+
+        /* Personal Projects (home page preview) */
+        .projects-intro { color: var(--text-secondary); font-size: 1.05rem; max-width: 620px; margin-bottom: 2rem; }
+
+        .projects-intro a { color: var(--primary); font-weight: 500; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+        .projects-preview {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .projects-preview a { color: var(--primary); text-decoration: none; }
+        .projects-preview a:hover span { color: var(--accent); }
+        .projects-preview img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+        .projects-preview span {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-top: 0.7rem;
+        }
+
         /* Contact */
         .contact-info {
             background: var(--surface);
@@ -425,12 +479,19 @@
             .hero h1 { font-size: 2.5rem; }
             .hero .subtitle { font-size: 1.2rem; }
             .about-content { grid-template-columns: 1fr; gap: 2rem; }
-            .nav-links { gap: 1rem; }
+            header { position: static; padding: 1.2rem 1.5rem; } /* scrolls away on phones */
+            header nav { gap: 0.6rem; }
+            .nav-links { gap: 0.4rem 1rem; flex-wrap: wrap; }
+            .has-menu .menu { display: none !important; } /* phones use the tabs on the page */
+            .projects-preview { gap: 0.8rem; }
+            .awards { grid-template-columns: 1fr; gap: 1.2rem; }
+            .awards > div { padding: 1.5rem; }
+            .projects-preview span { font-size: 1rem; }
             section h2 { font-size: 2rem; }
             :root { --section-padding: 3rem 1.5rem; }
         }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 2.5rem; }
 
         @media print {
             header { position: relative; }
@@ -448,6 +509,15 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#publications">Publications</a></li>
+                <li><a href="#awards">Honors &amp; Awards</a></li>
+                <li class="has-menu">
+                    <a href="personal-projects.html">Personal Projects</a>
+                    <ul class="menu">
+                        <li><a href="personal-projects.html#woodworking">Woodworking</a></li>
+                        <li><a href="personal-projects.html#3d-printing">3D Printing</a></li>
+                        <li data-craft="DIY" hidden><a href="personal-projects.html#diy">DIY</a></li>
+                    </ul>
+                </li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="cv-academic.pdf" target="_blank">CV</a></li>
             </ul>
@@ -476,8 +546,9 @@
             <div class="about-text">
                 <p>
                     I am an MD-PhD candidate in the Medical Scientist Training Program (MSTP) at Oregon Health &amp; Science
-                    University. My PhD research in Biomedical Engineering focuses on mathematical and computational modeling
-                    for precision oncology using simulation and deep learning, advised by Dr. Young Hwan Chang and Dr. Laura Heiser.
+                    University. I defended my PhD in Biomedical Engineering in November 2026, advised by Dr. Young Hwan Chang
+                    and Dr. Laura Heiser. My dissertation research focused on mathematical and computational modeling for
+                    precision oncology using simulation and deep learning.
                 </p>
                 <p>
                     My work spans agent-based modeling of the tumor microenvironment, computational analysis of multiplexed
@@ -496,8 +567,8 @@
                 <ul>
                     <li>
                         <strong>PhD, Biomedical Engineering</strong><br>
-                        Oregon Health &amp; Science University, 2023&ndash;Present<br>
-                        <em>Thesis:</em> Mathematical and computational modeling for precision oncology using simulation and deep learning (working title)<br>
+                        Oregon Health &amp; Science University, 2023&ndash;2027<br>
+                        <em>Dissertation:</em> Virtual Tumor Ecosystems for Investigating Tissue Dynamics in Triple-Negative Breast Cancer (defended November 30, 2026)<br>
                         <em>Advisors:</em> Dr. Young Hwan Chang &amp; Dr. Laura Heiser
                     </li>
                     <li>
@@ -572,15 +643,27 @@
         <h2>Selected Publications</h2>
 
         <div class="publication">
+            <h3>Integration of AI with Agent-Based Modeling of Multicellular Systems: Current and Emerging Landscape</h3>
+            <p class="authors">Rocha HL, <strong>Cramer EM</strong>, et al.</p>
+            <p class="journal"><em>Annual Review of Biomedical Engineering</em>, 2026. <em>Accepted.</em></p>
+        </div>
+
+        <div class="publication">
             <h3>Trajectory Landscapes for Therapeutic Strategy Design in Agent-Based Tumor Microenvironment Models</h3>
             <p class="authors"><strong>Cramer EM</strong>, Heiser LM, Chang YH.</p>
             <p class="journal"><em>IEEE Control Syst. Lett.</em>, 2026. <a href="https://doi.org/10.1109/LCSYS.2026.3697136" target="_blank">doi:10.1109/LCSYS.2026.3697136</a></p>
         </div>
 
         <div class="publication">
+            <h3>Protocol for generation, time-course imaging, and automated quality control of 3D spheroid invasion using TRACEQC</h3>
+            <p class="authors"><strong>Cramer EM</strong>, Lopez-Vidal T, Wang V, Johnson J, Bergman DR, Weeraratna AT, Fertig EJ, Heiser LM, Chang YH, Zimmerman JW.</p>
+            <p class="journal"><em>STAR Protocols</em>, 2026;7(2):104616. <a href="https://doi.org/10.1016/j.xpro.2026.104616" target="_blank">doi:10.1016/j.xpro.2026.104616</a></p>
+        </div>
+
+        <div class="publication">
             <h3>Leveraging Natural Language Processing and Structured Scoring to Evaluate Operative Note Quality in Surgical Training</h3>
             <p class="authors">Jenkins PD, <strong>Cramer EM</strong>, Doberne J, Bedrick S, Azarow K, Thanawala R.</p>
-            <p class="journal"><em>Journal of Surgical Education</em>, 2026. <em>In Press.</em></p>
+            <p class="journal"><em>Journal of Surgical Education</em>, 2026;83(9):104022. <a href="https://doi.org/10.1016/j.jsurg.2026.104022" target="_blank">doi:10.1016/j.jsurg.2026.104022</a></p>
         </div>
 
         <div class="publication">
@@ -602,9 +685,9 @@
         </div>
 
         <div class="publication">
-            <h3>UniFORM: Towards Universal Immunofluorescence Normalization for Multiplex Tissue Imaging</h3>
+            <h3>Toward universal immunofluorescence normalization for multiplex tissue imaging with UniFORM</h3>
             <p class="authors">Wang K, Ait-Ahmad K, Kupp S, Sims Z, <strong>Cramer EM</strong>, Sayar Z, Yu J, Wong MH, Mills GB, Eksi SE, Chang YH.</p>
-            <p class="journal"><em>Cell Reports Methods</em>, 2024. <a href="https://doi.org/10.1016/j.crmeth.2025.101172" target="_blank">doi:10.1016/j.crmeth.2025.101172</a></p>
+            <p class="journal"><em>Cell Reports Methods</em>, 2025;5(9):101172. <a href="https://doi.org/10.1016/j.crmeth.2025.101172" target="_blank">doi:10.1016/j.crmeth.2025.101172</a></p>
         </div>
 
         <div class="publication">
@@ -636,6 +719,54 @@
         </div>
     </section>
 
+    <section id="awards">
+        <h2>Honors &amp; Awards</h2>
+        <div class="awards">
+            <div>
+                <h3>Research Funding &amp; Fellowships</h3>
+                <ul>
+                    <li><span class="year">2026</span><div><strong>AI for Science Award</strong><br>Anthropic</div></li>
+                    <li><span class="year">2024&ndash;2026</span><div><strong>Predoctoral Trainee, Integrated Cancer Systems Biology Program T32</strong><br>National Cancer Institute / OHSU</div></li>
+                    <li><span class="year">2023</span><div><strong>Quantitative Systems Biology Award</strong><br>OHSU Department of Biomedical Engineering</div></li>
+                    <li><span class="year">2021&ndash;2024</span><div><strong>Predoctoral Trainee, Medical Scientist Training Program (MSTP) T32</strong><br>National Institute of General Medical Sciences / OHSU</div></li>
+                    <li><span class="year">2016</span><div><strong>Stanford Bio-X Undergraduate Research Fellowship</strong><br>Stanford University</div></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Honors</h3>
+                <ul>
+                    <li><span class="year">2026</span><div><strong>OHSU FLAME Award, Nominee / Honorable Mention</strong><br>Excellence in Research; Advancement in Community Engagement</div></li>
+                    <li><span class="year">2026</span><div><strong>Grant Writer's Workshop Scholarship</strong><br>OHSU Cancer Research Education and Training (CRTEC)</div></li>
+                    <li><span class="year">2018</span><div><strong>Outstanding Poster Presentation</strong><br>American Psychological Association</div></li>
+                    <li><span class="year">2017</span><div><strong>Award of Excellence</strong><br>Stanford University</div></li>
+                </ul>
+                <h3>Travel Awards</h3>
+                <ul>
+                    <li><span class="year">2026</span><div><strong>NCI Junior Investigator Travel Award</strong></div></li>
+                    <li><span class="year">2025, 2026</span><div><strong>Frohnmayer Hicks Sciarretta Cancer Research Scholars Program</strong><br>Knight Cancer Institute</div></li>
+                    <li><span class="year">2024</span><div><strong>Human Tumor Atlas Network (HTAN)</strong></div></li>
+                    <li><span class="year">2024</span><div><strong>APSA &amp; ASCI Joint Meeting</strong></div></li>
+                    <li><span class="year">2023</span><div><strong>Integrated Mathematical Oncology Workshop</strong></div></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="personal-projects">
+        <h2>Personal Projects</h2>
+        <p class="projects-intro">
+            Outside the lab, I work with my hands, from
+            <a href="personal-projects.html#woodworking">woodworking</a> to
+            <a href="personal-projects.html#3d-printing">3D printing</a><span data-craft="DIY" hidden> and
+            <a href="personal-projects.html#diy">DIY</a> around the house</span>.
+        </p>
+        <!-- Filled in from personal-projects/projects.js (first three projects) -->
+        <div class="projects-preview" id="projectsPreview"></div>
+        <div class="pub-more">
+            <a href="personal-projects.html">View all personal projects &rarr;</a>
+        </div>
+    </section>
+
     <section id="contact">
         <h2>Contact</h2>
         <div class="contact-info">
@@ -653,6 +784,24 @@
     <footer>
         <p>&copy; 2026 Eric Cramer. All rights reserved.</p>
     </footer>
+
+    <script src="personal-projects/projects.js"></script>
+    <script>
+    // Menu entries marked data-craft stay hidden until that craft has a project.
+    for (const e of document.querySelectorAll('[data-craft]')) e.hidden = !PROJECTS.some(p => [].concat(p.type).includes(e.dataset.craft));
+
+    PROJECTS.slice(0, 3).forEach(p => {
+        const a = document.createElement('a');
+        a.href = 'personal-projects.html#project-' + p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const img = document.createElement('img');
+        img.src = 'personal-projects/photos/' + (p.photos[0].file || p.photos[0]);
+        img.alt = '';
+        const name = document.createElement('span');
+        name.textContent = p.title;
+        a.append(img, name);
+        document.getElementById('projectsPreview').append(a);
+    });
+    </script>
 
     <script>
     (function () {
