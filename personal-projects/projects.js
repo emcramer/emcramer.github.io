@@ -99,8 +99,7 @@ const PROJECTS = [
     title:     "Goose family pull toy",
     type:      "3D Printing",                // must match a name in CRAFTS
     year:      "2026",
-    status:    "printing now",               // delete once it's finished
-    photos:    ["goose-family-render.png"],  // drawn from the 3D model; replace with real photos
+    photos:    ["goose-family.jpg", "goose-family-front.jpg", "goose-family-lineup.jpg"],
     summary:   "A mother goose and three goslings that follow her on a string, made as a gift for a friend's new baby.",
     materials: "PLA in three colors, 36 printed parts",
     story:     "I started from a single goose on wheels and scaled it into a family: a mother about 18 cm tall and three goslings about 9 cm tall. I then added a loop to the front and back of each goose so they can be strung together in a line.",
