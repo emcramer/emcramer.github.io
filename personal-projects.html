@@ -410,6 +410,9 @@
                         link('Get the 3D files', p.files))));
             if (!$('dialog').open) $('dialog').showModal();
             $('close').focus();
+            // Let text taller than the window scroll to its end before it sticks.
+            const words = $('details').querySelector('.words');
+            words.style.top = Math.min(0, $('dialog').clientHeight - words.offsetHeight) + 'px';
             $('dialog').scrollTop = 0;
         }
 

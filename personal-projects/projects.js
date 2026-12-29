@@ -96,10 +96,13 @@ const PROJECTS = [
     type:      "Software",
     year:      "2026",
     photos:    ["katha.jpg",
+                { file: "katha-lessons.jpg", caption: "The journey map at the first station, and a letter exercise." },
+                { file: "katha-practice.jpg", caption: "Daily practice, and the quests and rewards that keep it going." },
                 { file: "katha-stations.jpg", caption: "Lessons follow the train line from Colombo to Ella, with a practice call at each station." }],
     summary:   "A web and Android app I built to learn Sinhala, my wife's native language.",
     tools:     "TypeScript, Node.js, SQLite and Capacitor for Android, with speech from the open SinhalaVITS voice models",
     story:     "Katha means \"talk\" or \"discussion\" in Sinhala, one of Sri Lanka's official languages. I made it a game to keep myself coming back. Short daily lessons follow a train ride from Colombo to Ella, and each station has its own theme, a story and a scripted video call to practice with. You trace letters, repeat phrases, play word games, and review flashcards timed to return just before you would forget them. Joining is by invitation, but anyone can try a few words on the front page.",
+    learned:   "Building Katha made me think about the first steps of learning a language. I had to identify the different ways we use language to decide what the exercises should practice, then work out which pieces build on each other to form words, phrases and more complex ideas. I also learned about Sri Lanka itself, including its food and customs, while working toward a well-founded and culturally informed curriculum.",
     app:       "https://katha.tande.site"
     // code:   "https://github.com/emcramer/katha"   (add this if the repository becomes public)
   },
