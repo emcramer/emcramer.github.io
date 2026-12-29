@@ -139,5 +139,17 @@ const PROJECTS = [
     learned:   "Scaling a model scales its clearances too. Shrink a goose to gosling size and the gap that lets the axle turn shrinks with it, so moving parts need their fit set again at each size. Order matters as well: the string loops had to be the same size on every goose, so the body has to be scaled first and the loops added afterward.",
     credit:    "Adapted from Set of animals on wheels by J3nda on MakerWorld",
     creditUrl: "https://makerworld.com/en/models/1159095-set-of-animals-on-wheels"
+  },
+  {
+    title:     "Aero bar risers for a Trek Speed Concept",
+    type:      "3D Printing",
+    year:      "2023",
+    photos:    ["aero-riser-fit.jpg", "aero-riser-hand.jpg"],
+    summary:   "Printed spacers that let me find my triathlon bike fit before buying metal parts.",
+    materials: "PLA, printed in several heights",
+    tools:     "Autodesk Fusion 360 and TinkerCAD",
+    story:     "I needed to get my bike fit right for my first Ironman, Ironman Arizona. I ride a used first-generation Trek Speed Concept, and the only way to buy its aero bar risers was a full kit of spacers and screws in every size. I designed my own instead, printed them in different heights, and tested each one until the position was right. The local Trek store then helped me order only the metal parts I needed.",
+    learned:   "This was one of my first CAD projects since high school, so I re-learned the basics by teaching myself Fusion 360 and TinkerCAD.",
+    files:     "https://www.printables.com/model/641049-trek-speed-concept-aero-bar-riser"
   }
 ];
