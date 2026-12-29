@@ -312,6 +312,7 @@
                         <li><a href="personal-projects.html#woodworking">Woodworking</a></li>
                         <li><a href="personal-projects.html#3d-printing">3D Printing</a></li>
                         <li data-craft="DIY" hidden><a href="personal-projects.html#diy">DIY</a></li>
+                        <li data-craft="Software" hidden><a href="personal-projects.html#software">Software</a></li>
                     </ul>
                 </li>
                 <li><a href="index.html#contact">Contact</a></li>
@@ -397,11 +398,14 @@
                     el('p', { textContent: meta(p) }),
                     p.summary && el('p', { textContent: p.summary }),
                     ...part('Materials', p.materials),
+                    ...part('Built with', p.tools),
                     ...part('How I made it', p.story),
                     ...part('What I learned', p.learned),
                     ...(p.credit ? [el('h3', { textContent: 'Original design' }), el('p', {}, link(p.credit, p.creditUrl) || p.credit)] : []),
                     el('div', { className: 'actions' },
                         SHOW_SHOP && (p.buy === 'soon' ? el('strong', { textContent: 'Coming soon to my shop' }) : link('Buy in my shop', p.buy, 'buy')),
+                        link('Open the app', p.app, 'buy'),
+                        link('See the code', p.code),
                         link('Explore the interactive 3D model', p.demo),
                         link('Get the 3D files', p.files))));
             if (!$('dialog').open) $('dialog').showModal();

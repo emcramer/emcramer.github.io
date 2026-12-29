@@ -18,6 +18,9 @@
     learned:   "What you learned.",
     files:     "https://...",           (3D model link)
     demo:      "https://...",           (interactive page)
+    tools:     "What it's built with",  (software: use instead of materials)
+    app:       "https://...",           (software: the live app)
+    code:      "https://...",           (software: a public repository)
     buy:       "https://..."            (shop listing, or "soon")
   },
 
@@ -46,7 +49,8 @@ const ALL_INTRO = "Things I design, build and print outside the lab. Select a pr
 const CRAFTS = [
   { name: "Woodworking", intro: "Furniture and small pieces in wood. Select a project to see how it was made." },
   { name: "3D Printing", intro: "Parts and objects I designed for 3D printing, with model files where I can share them." },
-  { name: "DIY",         intro: "Builds and repairs around the house. Select a project to see how it was made." }
+  { name: "DIY",         intro: "Builds and repairs around the house. Select a project to see how it was made." },
+  { name: "Software",    intro: "Apps I built to solve a problem or learn something new. Select one to see how it works." }
 ];
 
 const PROJECTS = [
@@ -61,6 +65,20 @@ const PROJECTS = [
     learned:   "Engraving a curved surface depends on getting the laser's focal distance right. The order of steps matters too: the name has to be engraved before the friction polish goes on."
   },
   {
+    title:     "Planet Ride",
+    type:      "Software",
+    year:      "2026",
+    photos:    ["planet-ride.jpg",
+                { file: "planet-ride-workout.jpg", caption: "Following a structured workout, with live power, cadence and heart rate." },
+                { file: "planet-ride-terrain.jpg", caption: "Mountain roads on a generated planet." },
+                { file: "planet-ride-starmap.jpg", caption: "The star map, for choosing where to go next." }],
+    summary:   "An indoor training app that turns a workout into a trip across alien planets.",
+    tools:     "JavaScript, three.js, Web Bluetooth, Node.js and SQLite",
+    story:     "I wanted indoor training to feel like space exploration. Planet Ride connects to a smart trainer, power meter, treadmill or foot pod over Bluetooth, and moves you through a 3D world as you ride or run. Rowing and skiing are in testing. Every planet is generated from a short code that sets its gravity, terrain, roads and life, so sharing the code lets a friend ride the same world. You can follow structured workouts, race, and name the places you discover first.",
+    app:       "https://ride.tande.site"
+    // code:   "https://github.com/emcramer/planet-ride"   (add this if the repository becomes public)
+  },
+  {
     title:     "Behind-the-seat bottle mount",
     type:      "3D Printing",
     year:      "2026",
@@ -72,6 +90,18 @@ const PROJECTS = [
     story:     "I wanted to carry a bottle behind my seat to be more aerodynamic, but had no way to attach one. I designed a mount that holds a standard bottle cage, then ran a finite element analysis in Python to simulate the stress from different bottle sizes. Peak stress stayed well below what the material can handle. After a few prototypes it was strong enough to race with. It worked beautifully on race day, and I finished in 10 hours 55 minutes.",
     learned:   "I worried about the weight of the bottle and the heat of California's Central Valley, so I taught myself some finite element analysis and compared the properties of the plastics I could print. I also learned to use infill modifiers, which change the infill pattern and density in different areas of a single part.",
     buy:       "soon"                        // replace with the shop listing link
+  },
+  {
+    title:     "Katha",
+    type:      "Software",
+    year:      "2026",
+    photos:    ["katha.jpg",
+                { file: "katha-stations.jpg", caption: "Lessons follow the train line from Colombo to Ella, with a practice call at each station." }],
+    summary:   "A web and Android app I built to learn Sinhala, my wife's native language.",
+    tools:     "TypeScript, Node.js, SQLite and Capacitor for Android, with speech from the open SinhalaVITS voice models",
+    story:     "Katha means \"talk\" or \"discussion\" in Sinhala, one of Sri Lanka's official languages. I made it a game to keep myself coming back. Short daily lessons follow a train ride from Colombo to Ella, and each station has its own theme, a story and a scripted video call to practice with. You trace letters, repeat phrases, play word games, and review flashcards timed to return just before you would forget them. Joining is by invitation, but anyone can try a few words on the front page.",
+    app:       "https://katha.tande.site"
+    // code:   "https://github.com/emcramer/katha"   (add this if the repository becomes public)
   },
   {
     title:     "No-bounce dog bag dispenser",
