@@ -148,7 +148,7 @@ const PROJECTS = [
                 { file: "f1-magnets-printing.jpg", caption: "A finished batch on the print bed. The black tiles print first, then the red." }],
     summary:   "A magnet for every Formula 1 track, made as a Christmas gift for a friend who loves the sport.",
     materials: "Black and red filament, 24 tracks plus the F1 logo",
-    tools:     "TinkerCAD and hand-edited G-code, on a Creality Ender printer",
+    tools:     "TinkerCAD and hand-edited G-code, on a Creality Ender 3 V2",
     story:     "I traced maps of each track to get its outline as an SVG file, then turned the outlines into 3D shapes in TinkerCAD and added the names. My printer could only hold one color at a time and had no automatic way to switch. I edited the G-code, the instructions the printer follows, to pause partway through so I could swap the black filament for red by hand.",
     learned:   "The pause was the tricky part. The bed and enclosure had to stay at the right temperature while I changed the filament, so I wrote that into the G-code too. I also learned more CAD, and how to get from a flat image to a printable object."
   },
